@@ -1,0 +1,347 @@
+{
+  "RO": {
+    "name": "Romania",
+    "region": "Eastern Europe",
+    "color": "#E91E63"
+  },
+  "IT": {
+    "name": "Italy",
+    "region": "Southern Europe",
+    "color": "#003AC2"
+  },
+  "BR": {
+    "name": "Brazil",
+    "region": "South America",
+    "color": "#5871FC"
+  },
+  "IN": {
+    "name": "India",
+    "region": "Southern Asia",
+    "color": "#536BF0"
+  },
+  "AR": {
+    "name": "Argentina",
+    "region": "South America",
+    "color": "#273270"
+  },
+  "US": {
+    "name": "USA",
+    "region": "Northern America",
+    "color": "#4D63DE"
+  },
+  "AQ": {
+    "name": "Antarctica",
+    "region": "Antarctica",
+    "color": "#536BF0"
+  },
+  "EG": {
+    "name": "Egipt",
+    "region": "Northern Africa",
+    "color": "#4154BD"
+  },
+  "AT": {
+    "name": "Austria",
+    "region": "Western Europe",
+    "color": "#0033AB"
+  },
+  "BS": {
+    "name": "The Bahamas",
+    "region": "The Caribbean",
+    "color": "#5771FF"
+  },
+  "ES": {
+    "name": "Spain",
+    "region": "Southern Europe",
+    "color": "#4053BD"
+  },
+  "FI": {
+    "name": "Finland",
+    "region": "Northern Europe",
+    "color": "#222C63"
+  },
+  "FK": {
+    "name": "Falkland Islands (Malvinas)",
+    "region": "South America",
+    "color": "#5771FF"
+  },
+  "PL": {
+    "name": "Poland",
+    "region": "Eastern Europe",
+    "color": "#5871FF"
+  },
+  "AU": {
+    "name": "Australia",
+    "region": "Oceania",
+    "color": "#4458C7"
+  },
+  "NZ": {
+    "name": "New Zealand",
+    "region": "Oceania",
+    "color": "#2A367A"
+  },
+  "NL": {
+    "name": "Netherlands",
+    "region": "Western Europe",
+    "color": "#273373"
+  },
+  "NO": {
+    "name": "Norway",
+    "region": "Northern Europe",
+    "color": "#4357C4"
+  },
+  "CA": {
+    "name": "Canada",
+    "region": "Northern America",
+    "color": "#334396"
+  },
+  "BZ": {
+    "name": "Belize",
+    "region": "The Caribbean",
+    "color": "#516AED"
+  },
+  "CL": {
+    "name": "Chile",
+    "region": "South America",
+    "color": "#516AED"
+  },
+  "CY": {
+    "name": "Cyprus",
+    "region": "",
+    "color": "#5772FF"
+  },
+  "DE": {
+    "name": "Germany",
+    "region": "Western Europe",
+    "color": "#4257C2"
+  },
+  "FR": {
+    "name": "France",
+    "region": "Western Europe",
+    "color": "#2A377A"
+  },
+  "DK": {
+    "name": "Danemark",
+    "region": "Northern Europe",
+    "color": "#242F69"
+  },
+  "GR": {
+    "name": "Greece",
+    "region": "Southern Europe",
+    "color": "#5772FF"
+  },
+  "HN": {
+    "name": "Honduras",
+    "region": "The Caribbean",
+    "color": "#5772FF"
+  },
+  "HR": {
+    "name": "Croatia",
+    "region": "Southern Europe",
+    "color": "#3748A1"
+  },
+  "IL": {
+    "name": "Israel",
+    "region": "Western Asia",
+    "color": "#4A60D6"
+  },
+  "JM": {
+    "name": "Jamaica",
+    "region": "The Caribbean",
+    "color": "#526AED"
+  },
+  "JO": {
+    "name": "Jordan",
+    "region": "Western Asia",
+    "color": "#4C62D9"
+  },
+  "LK": {
+    "name": "Sri Lanka",
+    "region": "Southern Asia",
+    "color": "#3848A1"
+  },
+  "TH": {
+    "name": "Thailand",
+    "region": "South-Eastern Asia",
+    "color": "#2B377A"
+  },
+  "LT": {
+    "name": "Lithuania",
+    "region": "Northern Europe",
+    "color": "#3D4EAD"
+  },
+  "MA": {
+    "name": "Morocco",
+    "region": "Northern Africa",
+    "color": "#4C60D6"
+  },
+  "MG": {
+    "name": "Madagascar",
+    "region": "Eastern Africa",
+    "color": "#5369EB"
+  },
+  "MD": {
+    "name": "Moldova",
+    "region": "Eastern Europe",
+    "color": "#2F3C87"
+  },
+  "MT": {
+    "name": "Malta",
+    "region": "Southern Europe",
+    "color": "#475BCC"
+  },
+  "MU": {
+    "name": "Mauritius",
+    "region": "Eastern Africa",
+    "color": "#5972FF"
+  },
+  "MV": {
+    "name": "Maldives",
+    "region": "Southern Asia",
+    "color": "#5972FF"
+  },
+  "MX": {
+    "name": "Mexico",
+    "region": "Central America",
+    "color": "#354396"
+  },
+  "MY": {
+    "name": "Malaysia",
+    "region": "South-Eastern Asia",
+    "color": "#4356BF"
+  },
+  "OM": {
+    "name": "Oman",
+    "region": "Western Asia",
+    "color": "#4356BF"
+  },
+  "PR": {
+    "name": "Puerto Rico",
+    "region": "The Caribbean",
+    "color": "#4356BF"
+  },
+  "PT": {
+    "name": "Portugal",
+    "region": "Southern Europe",
+    "color": "#26316E"
+  },
+  "RE": {
+    "name": "Réunion",
+    "region": "Eastern Africa",
+    "color": "#26316E"
+  },
+  "RU": {
+    "name": "Russia",
+    "region": "Russia",
+    "color": "#4C63DE"
+  },
+  "SA": {
+    "name": "Saudi Arabia",
+    "region": "Western Asia",
+    "color": "#3C4EB0"
+  },
+  "SC": {
+    "name": "Seychelles",
+    "region": "Eastern Africa",
+    "color": "#5771FF"
+  },
+  "SE": {
+    "name": "Sweden",
+    "region": "Northern Europe",
+    "color": "#465CCF"
+  },
+  "SG": {
+    "name": "Singapore",
+    "region": "South-Eastern Asia",
+    "color": "#222C63"
+  },
+  "SO": {
+    "name": "Somalia",
+    "region": "Eastern Africa",
+    "color": "#4961D9"
+  },
+  "TC": {
+    "name": "Turks and Caicos Islands",
+    "region": "The Caribbean",
+    "color": "#3D51B5"
+  },
+  "TN": {
+    "name": "Tunisia",
+    "region": "Northern Africa",
+    "color": "#314191"
+  },
+  "TR": {
+    "name": "Turkey",
+    "region": "",
+    "color": "#1F295C"
+  },
+  "UA": {
+    "name": "Ukraine",
+    "region": "Eastern Europe",
+    "color": "#334499"
+  },
+  "UY": {
+    "name": "Uruguay",
+    "region": "South America",
+    "color": "#3B4EB0"
+  },
+  "VI": {
+    "name": "Virgin Islands, U.S",
+    "region": "The Caribbean",
+    "color": "#4259C9"
+  },
+  "YE": {
+    "name": "Yemen",
+    "region": "Western Asia",
+    "color": "#5471FF"
+  },
+  "AE": {
+    "name": "United Arab Emirates",
+    "region": "Western Asia",
+    "color": "#344294"
+  },
+  "GB": {
+    "name": "United Kindom",
+    "region": "Northern Europe",
+    "color": "#32408F"
+  },
+  "IS": {
+    "name": "Island",
+    "region": "Northern Europe",
+    "color": "#5972FF"
+  },
+  "EE": {
+    "name": "Estonia",
+    "region": "Northern Europe",
+    "color": "#002B91"
+  },
+  "JP": {
+    "name": "Japan",
+    "region": "Eastern Asia",
+    "color": "#1E2757"
+  },
+  "HK": {
+    "name": "Hong Kong",
+    "region": "Eastern Asia",
+    "color": "#5972FF"
+  },
+  "CN": {
+    "name": "China",
+    "region": "Eastern Asia",
+    "color": "#5972FF"
+  },
+  "TW": {
+    "name": "Taiwan",
+    "region": "Eastern Asia",
+    "color": "#4A5ED4"
+  },
+  "KY": {
+    "name": "Cayman Islands",
+    "region": "The Caribbean",
+    "color": "#004CFF"
+  },
+  "CH": {
+    "name": "Switzerland",
+    "region": "Western Europe",
+    "color": "#A8AEFF"
+  }
+}
