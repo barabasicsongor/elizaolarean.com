@@ -35,6 +35,9 @@ try:
         pg.on("response", lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
         pg.on("request", lambda r: errors.append(r.url) if not r.url.startswith(URL) else None)
         pg.goto(URL + "/")
+        if pg.locator("#gift[open]").count():
+            pg.keyboard.press("Escape")
+            pg.wait_for_selector("#gift", state="detached")
         assert pg.locator(".feature").count() == 3
         pg.locator(".features a").first.click()
         assert pg.locator("h1").inner_text() == "Prima data in Mauritius?"
@@ -77,7 +80,7 @@ try:
         assert pg.locator("#subnav").is_visible()
         pg.keyboard.press("Escape")
         assert not pg.locator("#subnav").is_visible()
-        pg.locator(f'#nav a[href="{PREFIX}/inspiratie/"]').click()
+        pg.locator('#nav a[href$="/inspiratie/"]').click()
         assert pg.locator(".gallery .feature").count() == 8
         pg.locator(".gallery .feature").last.click()
         assert pg.locator("article").count() == 1

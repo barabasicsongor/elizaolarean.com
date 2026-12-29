@@ -16,11 +16,11 @@ python3 build.py --serve
 
 Open [the homepage](http://127.0.0.1:8000/), [all Romanian posts](http://127.0.0.1:8000/articole/) or [all English posts](http://127.0.0.1:8000/en/archive/). Use the search field to find destinations or words in the articles. Search ignores accents. The language button opens the corresponding article where one survives, otherwise it takes you to the other language’s homepage.
 
-Press Ctrl+C to stop the local server. Use `--port 8080` if port 8000 is busy. Running `python3 build.py` alone writes static files to `dist/`. Use a web server rooted there because the restored links start at the site root.
+Press Ctrl+C to stop the local server. Use `--port 8080` if port 8000 is busy. Running `python3 build.py` alone writes static files to `dist/`. Serve this directory over HTTP so that folder links load their index pages.
 
 ## GitHub Pages
 
-Read the live blog in [Romanian](https://barabasicsongor.github.io/elizaolarean.com/) or [English](https://barabasicsongor.github.io/elizaolarean.com/en/). [Settings → Pages](https://github.com/barabasicsongor/elizaolarean.com/settings/pages) uses **Deploy from a branch**, **main**, **/(root)**. Every push to main triggers publication.
+The same relative links work at the [GitHub Pages project path](https://barabasicsongor.github.io/elizaolarean.com/) and at the root of the custom domain. GitHub redirects the project URL to the domain configured by the owner in `CNAME`. Keep that file intact when rebuilding the site. [Settings → Pages](https://github.com/barabasicsongor/elizaolarean.com/settings/pages) uses **Deploy from a branch**, **main**, **/(root)**. Every push to main triggers publication.
 
 Keep [the Jekyll exclusions](_config.yml) in place. **Never put a `.nojekyll` file in the repository root.** It would disable the exclusions that keep the source, tests and recovery files off the website. Repository visibility is independent of Pages. Anyone can read tracked files in a public repository, including files excluded from the website.
 
@@ -33,9 +33,17 @@ git status --short
 
 This rebuilds and checks the project export and copies only generated HTML into the working tree. Review the changes, stage the intended files and run `python3 publish_pages.py --check-main` before committing and pushing to main. This checks the staged files against the tested export and flags unexpected public paths. Review new files carefully. Keep any confidential material out of the repository.
 
-For a local preview, run `python3 build.py --pages --serve` and open [the project homepage](http://127.0.0.1:8000/elizaolarean.com/). Use `python3 tests/check.py --pages` to validate the export and `python3 tests/browser.py --pages` for browser tests with Playwright and Chromium.
+For a local preview, run `python3 build.py --pages --serve` and open [the project homepage](http://127.0.0.1:8000/elizaolarean.com/). Use `python3 tests/check.py --pages` to validate the export and `python3 tests/browser.py --pages` for browser tests with Playwright and Chromium. Omit `--pages` on both commands to check the same pages at the domain root.
 
 The separate `gh-pages` branch is inactive. Running `python3 publish_pages.py` prepares a standalone Git tree locally. The optional `--push` flag updates only that separate branch.
+
+## Temporary gift
+
+Both homepages show a gift on the first visit in a tab. Tap the box ten times or use Enter or Space. Escape skips the introduction. A refresh replays it. Once opened, the gift stays out of the way as you read and switch languages. The flag lives in session storage. Reduced motion skips the bounce, flying lid and confetti. Without JavaScript the blog opens directly.
+
+To remove the welcome, set `GIFT_ENABLED = False` in [build.py](build.py), run `python3 publish_pages.py --sync-main` and stage the builder and both updated homepages. Check the proposed publication with `python3 publish_pages.py --check-main`, commit and push. The original blog does not require the gift files.
+
+The temporary artwork and animation are new. The two gift layers are rendered locally from [the Blender model script](tools/gift_art.py) using Blender 4.3.2. They are already included in `static/`. To test the interaction, start the Pages preview described above and run `python3 tests/gift.py http://127.0.0.1:8000/elizaolarean.com/` in another terminal with Playwright and Chromium installed.
 
 ## What survived
 

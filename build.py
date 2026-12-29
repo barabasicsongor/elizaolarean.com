@@ -15,6 +15,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = "elizaolarean.com"
+GIFT_ENABLED = True  # Temporary welcome on the two homepages only.
 OUT = ROOT / "dist"
 PAGES_ROOT = ROOT / "dist-pages"
 PAGES_OUT = PAGES_ROOT / PROJECT
@@ -148,12 +149,13 @@ def footer(lang):
 
 
 def write_page(output, key, markup):
-    """Apply the project prefix to all HTML, including archived inline links and SVG."""
+    """Resolve every internal link relative to this directory, at either mount point."""
     dest = output / key.strip("/")
     dest.mkdir(parents=True, exist_ok=True)
-    if output == PAGES_OUT:
-        markup = re.sub(r'( (?:href|src|action)="|content="0;url=)/(?!/)',
-                        lambda m: m[1] + "/" + PROJECT + "/", markup)
+    root = "../" * len(dest.relative_to(output).parts) or "./"
+    markup = re.sub(r'( (?:href|src|action)="|content="0;url=)/(?!/)',
+                    lambda m: m[1] + root, markup)
+    markup = re.sub(r"[ \t]+(?=\n)", "", markup)
     (dest / "index.html").write_text(markup, encoding="utf8")
 
 
@@ -165,6 +167,9 @@ def render(output, path, lang, title, body, alternate=None):
         alternate = posts.get(path, {}).get("translation")
     alt = f'<link rel="alternate" hreflang="{language(lang)}" href="{alternate}">' if alternate else ""
     suffix = "" if path in HOME.values() else " – ElizaOlarean.com"
+    intro = GIFT_ENABLED and path in HOME.values()
+    gift_css = '<link rel="stylesheet" href="/static/gift.css">' if intro else ""
+    gift_script = '<script src="/static/gift.js"></script>' if intro else ""
     document = f'''<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -172,7 +177,7 @@ def render(output, path, lang, title, body, alternate=None):
 <title>{esc(title + suffix)}</title>{alt}
 <link rel="icon" href="/static/cropped-bg_eliza_logo-1.jpg">
 <link rel="stylesheet" href="/static/style.css"><script src="/static/blog.js" defer></script>
-</head><body>
+{gift_css}</head><body>{gift_script}
 <a href="#main" class="skip">{"Conținut" if lang=="ro" else "Skip to content"}</a>
 {navigation(lang, path, alternate)}
 <main id="main">{body}</main>{footer(lang)}
@@ -367,6 +372,7 @@ def site_assets():
     return {item["file"] for item in photos.values()} | {
         "blog.js", "style.css", "playfair.ttf", "raleway.ttf", "raleway-semibold.ttf",
         "OFL-playfairdisplay.txt", "OFL-raleway.txt",
+        "gift.js", "gift.css", "gift-box.webp", "gift-lid.webp",
     }
 
 

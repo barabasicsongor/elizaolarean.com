@@ -28,10 +28,15 @@ class Check(HTMLParser):
         assert tag not in {"iframe", "object", "embed"}, (path, tag)
         assert not any(key.startswith("on") for key in a), (path, tag)
         if tag == "script":
-            assert a.get("src") == prefix + "/static/blog.js"
+            expected_scripts = {prefix + "/static/blog.js"}
+            if build.GIFT_ENABLED and path in build.HOME.values():
+                expected_scripts.add(prefix + "/static/gift.js")
+            assert urljoin(prefix + path, a["src"]) in expected_scripts
         if tag == "meta" and a.get("http-equiv") == "refresh":
-            assert a["content"].startswith("0;url=" + prefix + "/")
-            assert a["content"][6 + len(prefix):] == build.ALIASES[path]
+            assert a["content"].startswith("0;url=")
+            redirect = a["content"][6:]
+            assert urljoin(prefix + path, redirect) == prefix + build.ALIASES[path]
+            assert urljoin(path, redirect) == build.ALIASES[path]
         for name in ("href", "src", "action"):
             if name not in a:
                 continue
@@ -41,6 +46,8 @@ class Check(HTMLParser):
                 assert target.hostname != "elizaolarean.com", (path, target)
                 continue
             assert not target.scheme
+            assert not a[name].startswith("/"), (path, a[name])
+            assert urlsplit(urljoin(path, a[name])).path == target.path[len(prefix):]
             assert target.path.startswith(prefix + "/"), (path, a[name])
             local = target.path[len(prefix):]
             if local.startswith("/static/"):

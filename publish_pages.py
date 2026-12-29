@@ -34,6 +34,11 @@ def main_export(folder, paths, sync):
         mode, oid, stage = info.split()
         if mode not in {"100644", "100755"} or stage != "0" or path == ".nojekyll":
             raise RuntimeError(f"Unsafe entry in Pages tree: {path}")
+        if path == "CNAME":
+            # Pages manages this file when the owner sets a custom domain.
+            if git("show", ":CNAME") != build.PROJECT:
+                raise RuntimeError("Review the custom domain before publishing")
+            continue
         if path != "_config.yml" and path.split("/")[0] not in excluded:
             index[path] = oid
     if (build.ROOT / ".nojekyll").exists() or any(p.split("/")[0] in excluded for p in public):
