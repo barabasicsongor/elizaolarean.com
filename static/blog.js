@@ -1,12 +1,15 @@
 // Preserve links that used WPML's language query on a shared page.
 const lang = document.documentElement.lang;
 const params = new URLSearchParams(location.search);
+// This script lives under static/ on both a local server and a Pages project.
+const base = new URL('../', document.currentScript.src).pathname.slice(0, -1);
+const route = location.pathname.slice(base.length);
 const shared = new Set(['/', '/about-me/', '/contact/']);
-if (params.get('lang') === 'en' && shared.has(location.pathname)) {
-  location.replace('/en' + location.pathname + location.hash);
+if (params.get('lang') === 'en' && shared.has(route)) {
+  location.replace(base + '/en' + route + location.hash);
 }
-if (params.get('lang') === 'ro' && shared.has(location.pathname.slice(3)) && location.pathname.startsWith('/en/')) {
-  location.replace(location.pathname.slice(3) + location.hash);
+if (params.get('lang') === 'ro' && shared.has(route.slice(3)) && route.startsWith('/en/')) {
+  location.replace(base + route.slice(3) + location.hash);
 }
 
 const header = document.querySelector('.top');

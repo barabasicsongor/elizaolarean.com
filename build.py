@@ -14,7 +14,10 @@ import shutil
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
+PROJECT = "elizaolarean.com"
 OUT = ROOT / "dist"
+PAGES_ROOT = ROOT / "dist-pages"
+PAGES_OUT = PAGES_ROOT / PROJECT
 
 
 def data(name):
@@ -144,7 +147,17 @@ def footer(lang):
       {"Arhivă restaurată" if ro else "Restored archive"}</div></footer>'''
 
 
-def render(path, lang, title, body, alternate=None):
+def write_page(output, key, markup):
+    """Apply the project prefix to all HTML, including archived inline links and SVG."""
+    dest = output / key.strip("/")
+    dest.mkdir(parents=True, exist_ok=True)
+    if output == PAGES_OUT:
+        markup = re.sub(r'( (?:href|src|action)="|content="0;url=)/(?!/)',
+                        lambda m: m[1] + "/" + PROJECT + "/", markup)
+    (dest / "index.html").write_text(markup, encoding="utf8")
+
+
+def render(output, path, lang, title, body, alternate=None):
     for group in NAV + [ARCHIVE]:
         if path == group[lang]:
             alternate = group[language(lang)]
@@ -164,9 +177,7 @@ def render(path, lang, title, body, alternate=None):
 {navigation(lang, path, alternate)}
 <main id="main">{body}</main>{footer(lang)}
 </body></html>'''
-    dest = OUT / path.strip("/")
-    dest.mkdir(parents=True, exist_ok=True)
-    (dest / "index.html").write_text(document, encoding="utf8")
+    write_page(output, path, document)
 
 
 def search(lang):
@@ -288,6 +299,8 @@ def story_html(key, p):
             return ""
         return f'<img loading="lazy" src="/static/{quote(item["file"])}" alt="">'
     body = re.sub('<img data-photo="([^"]+)">', inline, p.get("body", ""))
+    # Drop the obsolete verification parameter from the historic Bloglovin link.
+    body = re.sub(r'(https://www[.]bloglovin[.]com/blog/[0-9]+/)[?]claim=[^"]*', r"\1", body)
     body = re.sub(r"(<(?:p|h2|h3)>)(?:\s*<br>)+", r"\1", body)
     body = re.sub(r'<(p|h2|h3|strong|em|b|i)>\s*</\1>', '', body)
     if p.get("partial"):
@@ -350,42 +363,57 @@ def page(key, p):
         <div class="sources">{source_label(p)}{other}</div></article>'''
 
 
-def build():
-    OUT.mkdir(exist_ok=True)
-    shutil.copytree(ROOT / "static", OUT / "static", dirs_exist_ok=True)
+def site_assets():
+    return {item["file"] for item in photos.values()} | {
+        "blog.js", "style.css", "playfair.ttf", "raleway.ttf", "raleway-semibold.ttf",
+        "OFL-playfairdisplay.txt", "OFL-raleway.txt",
+    }
+
+
+def build(pages_mode=False):
+    output = PAGES_OUT if pages_mode else OUT
+    (output / "static").mkdir(exist_ok=True, parents=True)
+    for filename in site_assets():
+        src = ROOT / "static" / filename
+        if src.is_symlink() or src.parent != ROOT / "static":
+            raise ValueError(f"Invalid public asset {filename}")
+        shutil.copyfile(src, output / "static" / filename)
+    if pages_mode:
+        (output / ".nojekyll").write_bytes(b"")
     for lang in HOME:
         title, body = archive(lang)
-        render(ARCHIVE[lang], lang, title, body)
+        render(output, ARCHIVE[lang], lang, title, body)
     for key, p in pages.items():
-        render(key, p["lang"], p["title"], page(key, p))
+        render(output, key, p["lang"], p["title"], page(key, p))
     for key, p in posts.items():
-        render(key, p["lang"], p["title"], article(key, p))
+        render(output, key, p["lang"], p["title"], article(key, p))
     for key, c in categories.items():
         if key in pages:
             continue
         body = banner(c["title"]) + '<div class="frame listing">' + grid(c["links"]) + '</div>'
-        render(key, c["lang"], c["title"], body)
+        render(output, key, c["lang"], c["title"], body)
     old = "".join(link(k, p["title"]) for k, p in pages.items() if k.startswith("/south-america/"))
-    render("/south-america/", "en", "South America", banner("South America") + f'<div class="story old">{old}</div>')
+    render(output, "/south-america/", "en", "South America", banner("South America") + f'<div class="story old">{old}</div>')
     for alias, target in ALIASES.items():
-        dest = OUT / alias.strip("/")
-        dest.mkdir(exist_ok=True, parents=True)
-        (dest / "index.html").write_text(
+        write_page(output, alias,
             f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={target}">'
-            f'<title>Eliza Olarean</title>{link(target, "Eliza Olarean →")}', encoding="utf8")
-    print(f'Built {len(list(OUT.rglob("index.html")))} pages in {OUT}', flush=True)
+            f'<title>Eliza Olarean</title>{link(target, "Eliza Olarean →")}')
+    print(f'Built {len(list(output.rglob("index.html")))} pages in {output}', flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--serve", action="store_true", help="Serve the site on localhost after building")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--pages", action="store_true", help="Build for the GitHub Pages project URL")
     args = parser.parse_args()
-    build()
+    build(args.pages)
+    root = PAGES_ROOT if args.pages else OUT
+    prefix = f"/{PROJECT}" if args.pages else ""
     if args.serve:
         with ThreadingHTTPServer(("127.0.0.1", args.port),
-                                 partial(SimpleHTTPRequestHandler, directory=str(OUT))) as server:
-            print(f"Open http://127.0.0.1:{args.port}/", flush=True)
+                                 partial(SimpleHTTPRequestHandler, directory=str(root))) as server:
+            print(f"Open http://127.0.0.1:{args.port}{prefix}/", flush=True)
             try:
                 server.serve_forever()
             except KeyboardInterrupt:

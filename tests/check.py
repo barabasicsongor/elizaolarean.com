@@ -10,8 +10,10 @@ from urllib.parse import urljoin, urlsplit, unquote
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build
 
-build.build()
-out = build.OUT
+pages_mode = "--pages" in sys.argv
+build.build(pages_mode)
+out = build.PAGES_OUT if pages_mode else build.OUT
+prefix = "/" + build.PROJECT if pages_mode else ""
 ids = defaultdict(set)
 links = defaultdict(list)
 assets = set()
@@ -26,20 +28,25 @@ class Check(HTMLParser):
         assert tag not in {"iframe", "object", "embed"}, (path, tag)
         assert not any(key.startswith("on") for key in a), (path, tag)
         if tag == "script":
-            assert a.get("src") == "/static/blog.js"
+            assert a.get("src") == prefix + "/static/blog.js"
+        if tag == "meta" and a.get("http-equiv") == "refresh":
+            assert a["content"].startswith("0;url=" + prefix + "/")
+            assert a["content"][6 + len(prefix):] == build.ALIASES[path]
         for name in ("href", "src", "action"):
             if name not in a:
                 continue
-            target = urlsplit(urljoin(path, a[name]))
+            target = urlsplit(urljoin(prefix + path, a[name]))
             if target.netloc:
                 assert target.scheme in ("http", "https") and tag == "a", (path, tag, a[name])
                 assert target.hostname != "elizaolarean.com", (path, target)
                 continue
             assert not target.scheme
-            if target.path.startswith("/static/"):
-                assets.add(unquote(target.path[1:]))
+            assert target.path.startswith(prefix + "/"), (path, a[name])
+            local = target.path[len(prefix):]
+            if local.startswith("/static/"):
+                assets.add(unquote(local[1:]))
             else:
-                links[path].append((target.path, target.fragment))
+                links[path].append((local, target.fragment))
 
 
 for f in out.rglob("index.html"):
@@ -74,5 +81,17 @@ while todo:
 assert set(build.posts) <= seen
 orphans = set(links) - seen - build.ALIASES.keys()
 assert not orphans, sorted(orphans)
+if pages_mode:
+    expected = {"static/" + name for name in build.site_assets()} | {".nojekyll"}
+    routes = (set(build.pages) | set(build.posts) | set(build.ARCHIVE.values()) |
+              set(build.categories) | set(build.ALIASES) | {"/south-america/"})
+    assert routes == set(links)
+    expected.update(u.lstrip("/") + "index.html" for u in routes)
+    actual = {f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}
+    assert expected == actual, expected ^ actual
+    assert not any(f.is_symlink() for f in out.rglob("*"))
+    for f in out.rglob("index.html"):
+        html = f.read_text(encoding="utf8")
+        assert not re.search(r"[?&]claim=|/recovery/|/workspace/|/content/|file://", html), f
 print(f"OK. {len(links)} routes, {sum(map(len, links.values()))} local references, "
       f"{len(assets)} linked assets, {len(build.posts)} article records.")
