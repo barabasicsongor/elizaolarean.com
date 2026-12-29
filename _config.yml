@@ -1,0 +1,13 @@
+# Pages builds main at the root. Never put .nojekyll here.
+# Jekyll serves the generated HTML and static assets only.
+exclude:
+  - README.md
+  - build.py
+  - publish_pages.py
+  - content
+  - recovery
+  - tests
+  - dist
+  - dist-pages
+  - __pycache__
+  - .gitignore
