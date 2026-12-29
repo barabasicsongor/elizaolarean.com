@@ -1,6 +1,6 @@
 # elizaolarean.com
 
-A restoration of Eliza Olarean’s travel blog with a private source repository, offline reading and a static GitHub Pages export. Start in Romanian at `/` or English at `/en/`. The original logo, photo collage, article images and text come from archived copies of the site. The layout and interactive features were rebuilt for modern browsers.
+A restoration of Eliza Olarean’s travel blog with offline reading and a static GitHub Pages edition. Start in Romanian at `/` or English at `/en/`. The original logo, photo collage, article images and text come from archived copies of the site. The layout and interactive features were rebuilt for modern browsers.
 
 [Desktop preview](recovery/desktop.jpg) · [Phone preview](recovery/phone.jpg) · [Recovery notes](recovery/README.md) · [Source register](recovery/sources.csv)
 
@@ -20,15 +20,22 @@ Press Ctrl+C to stop the local server. Use `--port 8080` if port 8000 is busy. R
 
 ## GitHub Pages
 
-The separate [gh-pages branch](https://github.com/barabasicsongor/elizaolarean.com/tree/gh-pages) contains only generated HTML, site assets, font licenses and a blank `.nojekyll` file. Keep the repository private and publish only that branch. Never select `main` as the Pages source. It contains the private archive records.
+Read the live blog in [Romanian](https://barabasicsongor.github.io/elizaolarean.com/) or [English](https://barabasicsongor.github.io/elizaolarean.com/en/). [Settings → Pages](https://github.com/barabasicsongor/elizaolarean.com/settings/pages) uses **Deploy from a branch**, **main**, **/(root)**. Every push to main triggers publication.
 
-To enable the site on an eligible plan, open [Settings → Pages](https://github.com/barabasicsongor/elizaolarean.com/settings/pages). Under **Build and deployment**, select **Deploy from a branch**, choose **gh-pages** and **/(root)**, then click **Save**. The expected project URL is [barabasicsongor.github.io/elizaolarean.com/](https://barabasicsongor.github.io/elizaolarean.com/). Confirm the deployment in GitHub’s Pages panel before sharing it. [GitHub’s documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) lists which plans support private source repositories.
+Keep [the Jekyll exclusions](_config.yml) in place. **Never put a `.nojekyll` file in the repository root.** It would disable the exclusions that keep the source, tests and recovery files off the website. Repository visibility is independent of Pages. Anyone can read tracked files in a public repository, including files excluded from the website.
 
-For a local preview of the project URL, run `python3 build.py --pages --serve` and open [the project homepage](http://127.0.0.1:8000/elizaolarean.com/). This keeps the normal offline build at `/` available separately.
+To update the site after editing the source, run these commands from the repository root.
 
-- `python3 publish_pages.py` builds the Pages export, validates its file list, links, redirects, media and navigation, and prepares a Git tree locally without pushing.
-- `python3 tests/browser.py --pages` checks the prefixed site with Playwright and Chromium.
-- `python3 publish_pages.py --push` updates only `origin/gh-pages` from the local build. Use it from the desired version of the private source. It never force-pushes or enables Pages. After Pages is enabled, pushes to that branch trigger publication. Changes on `main` alone do not publish.
+```sh
+python3 publish_pages.py --sync-main
+git status --short
+```
+
+This rebuilds and checks the project export and copies only generated HTML into the working tree. Review the changes, stage the intended files and run `python3 publish_pages.py --check-main` before committing and pushing to main. This checks the staged files against the tested export and flags unexpected public paths. Review new files carefully. Keep any confidential material out of the repository.
+
+For a local preview, run `python3 build.py --pages --serve` and open [the project homepage](http://127.0.0.1:8000/elizaolarean.com/). Use `python3 tests/check.py --pages` to validate the export and `python3 tests/browser.py --pages` for browser tests with Playwright and Chromium.
+
+The separate `gh-pages` branch is inactive. Running `python3 publish_pages.py` prepares a standalone Git tree locally. The optional `--push` flag updates only that separate branch.
 
 ## What survived
 
